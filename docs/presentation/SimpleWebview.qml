@@ -1,7 +1,7 @@
-import QtQuick 2.0
-import QtWebEngine 1.1
-import QtQuick.Controls 1.4
-import QtQuick.Layouts 1.1
+import QtQuick
+import QtWebView
+import QtQuick.Controls
+import QtQuick.Layouts
 
 Item {
 
@@ -45,8 +45,8 @@ Item {
                         width: parent.width
                         height: parent.font.pixelSize / 5
                         visible: webView.loading
-                        minimumValue: 0
-                        maximumValue: 100
+                        from: 0
+                        to: 100
                         value: webView.loadProgress == 100 ? 0 : webView.loadProgress
                     }
                 }
@@ -57,7 +57,7 @@ Item {
             }
         }
 
-        WebEngineView {
+        WebView {
             id: webView
             Layout.fillHeight: true
             Layout.fillWidth: true
