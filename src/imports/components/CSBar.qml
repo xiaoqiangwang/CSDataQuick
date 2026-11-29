@@ -1,7 +1,7 @@
-import QtQuick 2.0
+import QtQuick
 
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Private 1.0 as Private
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
 import "utils.js" as UtilsJS
 
 /*!

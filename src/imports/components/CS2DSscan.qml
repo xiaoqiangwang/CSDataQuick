@@ -1,7 +1,7 @@
-import QtQuick 2.1
+import QtQuick
 
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
+import CSDataQuick.Data
+import CSDataQuick.Components
 
 /*!
     \qmltype CS2DSscan

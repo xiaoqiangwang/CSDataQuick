@@ -1,9 +1,8 @@
-import QtQml 2.0
-import QtQuick 2.0
-
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import CSDataQuick.Data
+import CSDataQuick.Components
+import QtQuick.Controls
 import "utils.js" as UtilsJS
 
 /*!
@@ -39,8 +38,20 @@ BaseItem {
         source: root.source
     }
     /*! \internal */
-    property var contextMenu: Compat.Menu {
-        Compat.MenuItem {
+    property var contextMenu: Menu {
+        id: contextMenuMenu
+
+        /*! \internal
+            Appends a plain MenuItem with the given title, used by controls such
+            as CSTextArea that add their actions to the shared context menu.
+        */
+        function addItemByTitle(title) {
+            var item = Qt.createQmlObject('import QtQuick.Controls 2.0; MenuItem {text: "' + title + '"}', contextMenuMenu, 'menuItem')
+            contextMenuMenu.addItem(item)
+            return item
+        }
+
+        MenuItem {
             text: 'Data Info'
             onTriggered: {
                 if (typeof DataInfoDialog.parent !== "undefined")
@@ -49,13 +60,13 @@ BaseItem {
                 DataInfoDialog.open()
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Data Limits'
             onTriggered: {
                 UtilsJS.popupDataLimitsDialog(root)
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Copy Source'
             onTriggered: {
                 Utils.copyToClipboard(root.source)

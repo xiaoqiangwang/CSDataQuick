@@ -1,16 +1,16 @@
-import QtQuick 2.0
-import QtQuick.Layouts 1.0
+import QtQuick
+import QtQuick.Layouts
+import CSDataQuick.Components
+import QtQuick.Controls
 
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
-
-Compat.Dialog {
+Dialog {
     id: root
 
     property string channel
     property Limits limits: Limits {}
 
-    withCancel: true
+    implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+    standardButtons: Dialog.Ok | Dialog.Cancel
 
     title: 'Data Limits'
 
@@ -37,7 +37,7 @@ Compat.Dialog {
         rowSpacing: 2
         anchors.margins: 5
 
-        Compat.Label {
+        Label {
             text: root.channel
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -56,14 +56,14 @@ Compat.Dialog {
             font.pixelSize: 15
         }
 
-        Compat.Label {
+        Label {
             text: 'Source'
             horizontalAlignment: Text.AlignHCenter
             Layout.row: 1
             Layout.column: 1
         }
 
-        Compat.Label {
+        Label {
             text: 'Value'
             horizontalAlignment: Text.AlignHCenter
             Layout.row: 1
@@ -71,12 +71,12 @@ Compat.Dialog {
         }
 
         /* Low Limit */
-        Compat.Label {
+        Label {
             text: 'Low Limit'
             horizontalAlignment: Text.AlignRight
             width: 100
         }
-        Compat.ComboBox {
+        ComboBox {
             model: sourceModel
             textRole: "text"
             currentIndex: root.limits.loprSrc
@@ -84,7 +84,7 @@ Compat.Dialog {
                 root.limits.loprSrc = sourceModel.get(currentIndex).value
             }
         }
-        Compat.TextField {
+        TextField {
             id: lopr
             implicitWidth: 80
             text: root.limits.lopr.toFixed(root.limits.prec)
@@ -94,12 +94,12 @@ Compat.Dialog {
         }
 
         /* High Limit */
-        Compat.Label {
+        Label {
             text: 'High Limit'
             horizontalAlignment: Text.AlignRight
             width: 100
         }
-        Compat.ComboBox {
+        ComboBox {
             model: sourceModel
             textRole: "text"
             currentIndex: root.limits.hoprSrc
@@ -107,7 +107,7 @@ Compat.Dialog {
                 root.limits.hoprSrc = sourceModel.get(currentIndex).value
             }
         }
-        Compat.TextField {
+        TextField {
             id: hopr
             implicitWidth: 80
             text: root.limits.hopr.toFixed(root.limits.prec)
@@ -117,12 +117,12 @@ Compat.Dialog {
         }
 
         /* Precision */
-        Compat.Label {
+        Label {
             text: 'Precision'
             horizontalAlignment: Text.AlignRight
             width: 200
         }
-        Compat.ComboBox {
+        ComboBox {
             model: sourceModel
             textRole: "text"
             currentIndex: root.limits.precSrc
@@ -130,7 +130,7 @@ Compat.Dialog {
                 root.limits.precSrc = sourceModel.get(currentIndex).value
             }
         }
-        Compat.TextField {
+        TextField {
             id: prec
             implicitWidth: 80
             text: root.limits.prec.toString()

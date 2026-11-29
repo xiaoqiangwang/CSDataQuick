@@ -1,9 +1,9 @@
-import QtQml 2.0
-import QtQuick 2.1
-
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import CSDataQuick.Data
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 
 /*!
     \qmltype CSTextArea
@@ -37,7 +37,7 @@ CSControl {
     implicitWidth: textArea.implicitWidth
     implicitHeight: textArea.implicitHeight
 
-    Compat.StyledTextArea {
+    Private.StyledTextArea {
         id: textArea
         anchors.fill: parent
         foregroundColor: root.foreground

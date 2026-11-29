@@ -1,9 +1,9 @@
-import QtQuick 2.0
-import QtQuick.Controls 2.5
-import QtQuick.Templates 2.5 as T
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Templates as T
 
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Private 1.0 as Private
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
 
 T.TextArea {
     id: root

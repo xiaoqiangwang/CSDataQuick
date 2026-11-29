@@ -1,9 +1,9 @@
-import QtQuick 2.1
-import QtQuick.Controls 1.0
-import QtQuick.Controls.Styles 1.0
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Styles
 
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Private 1.0 as Private
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
 
 Button {
     id: root

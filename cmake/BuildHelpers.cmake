@@ -343,9 +343,8 @@ function(csdq_import_qml_plugins target)
             -rootPath ${CMAKE_CURRENT_SOURCE_DIR}
             -importPath ${_qt_qml_dir}
             -importPath ${CMAKE_BINARY_DIR}/qml
-            # qmlimportscanner does not use qml file selector.
             # DataTable.qml imports Qt.labs.qmlmodels and has to be explicitly scanned.
-            -qmlFiles ${CMAKE_BINARY_DIR}/qml/CSDataQuick/Components/Compat/+controls2/DataTable.qml
+            -qmlFiles ${CMAKE_BINARY_DIR}/qml/CSDataQuick/Components/Private/DataTable.qml
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
         OUTPUT_VARIABLE qml_dependencies_json
         OUTPUT_STRIP_TRAILING_WHITESPACE

@@ -1,7 +1,6 @@
-import QtQuick 2.0
-
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQuick
+import CSDataQuick.Components
+import QtQuick.Controls
 
 Item {
     id: root
@@ -29,7 +28,7 @@ Item {
         d.oldHeight = height
     }
 
-    Compat.Label {
+    Label {
         id: label
         anchors.top: parent.top
     }

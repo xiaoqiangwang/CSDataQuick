@@ -458,8 +458,8 @@ QWindow * QCSUtils::createDisplay(QString qml, QObject *display_or_engine, QUrl 
         topLevel->setProperty("y", 0);
     } else {
         // attach context menu to the existing window
-        QString temp = QString("import QtQuick 2.0\n"
-                               "import CSDataQuick.Components.Private 1.0 as Private\n"
+        QString temp = QString("import QtQuick\n"
+                               "import CSDataQuick.Components.Private as Private\n"
                                "Private.ContextMenu {anchors.fill: parent; z:-1}\n");
         QQmlComponent component(engine);
         component.setData(temp.toLocal8Bit(), QUrl());

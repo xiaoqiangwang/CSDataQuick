@@ -1,7 +1,7 @@
-import QtQuick 2.0
-
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQuick
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 import "utils.js" as UtilsJS
 
 /*!
@@ -63,7 +63,7 @@ CSControl {
     implicitWidth: btn.implicitWidth
     implicitHeight: btn.implicitHeight
 
-    Compat.StyledButton {
+    Private.StyledButton {
         id: btn
         anchors.fill: parent
         backgroundColor: root.background

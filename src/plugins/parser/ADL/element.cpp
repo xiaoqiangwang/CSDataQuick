@@ -1069,8 +1069,8 @@ void outputWidgets(std::ostream &ostream, std::list<Element*> widgets)
 
 void Display::toQML(std::ostream &ostream)
 {
-    ostream << "import QtQuick 2.0\n";
-    ostream << "import CSDataQuick.Components 1.0\n";
+    ostream << "import QtQuick\n";
+    ostream << "import CSDataQuick.Components\n";
     ostream << "BaseWindow {\n";
     Element::toQML(ostream);
     ostream << "    color: \"" << color(this->bclr) << "\"\n";
@@ -1108,8 +1108,8 @@ void Display::toPartialQML(std::ostream &ostream)
             ((Composite *) element)->moveChildren(offsetX, offsetY);
     }
 
-    ostream << "import QtQuick 2.0\n";
-    ostream << "import CSDataQuick.Components 1.0\n";
+    ostream << "import QtQuick\n";
+    ostream << "import CSDataQuick.Components\n";
     ostream << "Item {\n";
     ostream << "    anchors.fill: parent\n";
      /* output to QML for each component */

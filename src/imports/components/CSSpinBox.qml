@@ -1,9 +1,9 @@
-import QtQml 2.0
-import QtQuick 2.5
-
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import CSDataQuick.Data
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 import "utils.js" as UtilsJS
 
 /*!
@@ -37,7 +37,7 @@ CSControl {
         property bool blockUpdate: true
     }
 
-    Compat.StyledSpinBox {
+    Private.StyledSpinBox {
         id: spin
         anchors.fill: parent
         font.pixelSize: root.font.size

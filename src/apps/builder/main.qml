@@ -1,11 +1,9 @@
-import QtQuick 2.0
-import QtQuick.Controls 1.0
-import QtQuick.Layouts 1.0
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import CSDataQuick.Components
 
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
-
-Compat.ApplicationWindow {
+ApplicationWindow {
     id: window
     visible: true
     width: 400
@@ -13,43 +11,43 @@ Compat.ApplicationWindow {
     title: qsTr("Builder")
     color: ColorMap.windows_background
 
-    menuBar: Compat.MenuBar {
-        Compat.Menu {
+    menuBar: MenuBar {
+        Menu {
             title: qsTr("File")
-            Compat.MenuItem {
+            MenuItem {
                 text: qsTr("&Open")
                 onTriggered: dialog.visible = true
             }
-            Compat.MenuItem {
+            MenuItem {
                 text: qsTr("&Save")
                 onTriggered: dialog.visible = true
             }
-            Compat.MenuItem {
+            MenuItem {
                 text: qsTr("&Save As ...")
                 onTriggered: dialog.visible = true
             }
-            Compat.MenuItem {
+            MenuItem {
                 text: qsTr("Exit")
                 onTriggered: Qt.quit();
             }
         }
-        Compat.Menu {
+        Menu {
             title: qsTr("Channel")
-            Compat.MenuItem {
+            MenuItem {
                 text: qsTr("Add...")
                 onTriggered: tableVisible = true
             }
-            Compat.MenuItem {
+            MenuItem {
                 text: qsTr("Remove...")
                 onTriggered: tableVisible = true
             }
         }
     }
 
-    Compat.Dialog {
+    Dialog {
         id: dialog
         title: 'CSDataQuick builder'
-        Compat.Label {
+        Label {
             text: 'File saving/loading is not implemented yet!\nThe file format is yet to be decided.'
         }
     }
@@ -69,7 +67,7 @@ Compat.ApplicationWindow {
 
         Repeater {
             model: itemModel
-            Compat.Label {
+            Label {
                 Layout.row: index
                 Layout.column: 0
                 text: model.channelName
@@ -102,27 +100,31 @@ Compat.ApplicationWindow {
                 id: tableView
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                TableViewColumn { title: 'Channel'; role: 'channelName'; width: 120}
-                TableViewColumn { title: 'Item Type'; role: 'itemType' ; width: 80}
+                columnWidthProvider: function(column) { return column === 0 ? 120 : 80 }
                 model: itemModel
+                delegate: Text {
+                    required property string channelName
+                    required property string itemType
+                    text: column === 0 ? channelName : itemType
+                }
             }
             Row {
-                Compat.TextField { id: channelName }
-                Compat.ComboBox {
+                TextField { id: channelName }
+                ComboBox {
                     id: itemType
                     model: ["Byte", "Bar", "Choice Button", "Menu", "Separator", "Text Entry", "Text Update", "Wheel Switch"]
                 }
-                Compat.Button {
+                Button {
                     text: "Add"
                     onClicked: itemModel.append({'channelName':channelName.text, 'itemType':itemType.currentText})
                 }
             }
             Row {
-                Compat.Button {
+                Button {
                     text: 'Remove Selected'
                     onClicked: itemModel.remove(tableView.currentRow)
                 }
-                Compat.Button {
+                Button {
                     text: 'Done'
                     onClicked: tableVisible = false
                 }

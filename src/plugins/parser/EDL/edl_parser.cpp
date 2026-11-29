@@ -1517,7 +1517,7 @@ void Object::exitButtonToQML(std::ostream& ostream)
     ostream << indent << "BaseItem {" << std::endl;
     rectToQML(ostream);
 
-    ostream << indent << "    Compat.StyledButton {" << std::endl;
+    ostream << indent << "    Private.StyledButton {" << std::endl;
     ostream << indent << "        anchors.fill: parent" << std::endl;
     ostream << indent << "        foregroundColor: " << getColor("fgColor") << std::endl;
     ostream << indent << "        backgroundColor: " << getColor("bgColor") << std::endl;
@@ -1769,10 +1769,10 @@ void Screen::parseScreen(std::istream &fstream)
 
 void Screen::toQML(std::ostream& ostream)
 {
-    ostream << "import QtQuick 2.0\n";
-    ostream << "import CSDataQuick.Data 1.0\n";
-    ostream << "import CSDataQuick.Components 1.0\n";
-    ostream << "import CSDataQuick.Components.Compat 1.0 as Compat\n";
+    ostream << "import QtQuick\n";
+    ostream << "import CSDataQuick.Data\n";
+    ostream << "import CSDataQuick.Components\n";
+    ostream << "import CSDataQuick.Components.Private as Private\n";
     ostream << "BaseWindow {\n";
     Object::rectToQML(ostream);
     
@@ -1820,10 +1820,10 @@ void Screen::toPartialQML(std::ostream& ostream)
         object->setRect(rc);
     }
     /* output to QML with item as root */
-    ostream << "import QtQuick 2.0\n";
-    ostream << "import CSDataQuick.Data 1.0\n";
-    ostream << "import CSDataQuick.Components 1.0\n";
-    ostream << "import CSDataQuick.Components.Compat 1.0 as Compat\n";
+    ostream << "import QtQuick\n";
+    ostream << "import CSDataQuick.Data\n";
+    ostream << "import CSDataQuick.Components\n";
+    ostream << "import CSDataQuick.Components.Private as Private\n";
     ostream << "Item {\n";
     ostream << "    anchors.fill: parent\n";
     for (auto it = objects.begin(); it != objects.end(); ++it) {

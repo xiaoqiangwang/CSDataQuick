@@ -1,9 +1,8 @@
-import QtQml 2.1
-import QtQuick 2.1
-
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import CSDataQuick.Data
+import CSDataQuick.Components
+import QtQuick.Controls
 import "../utils.js" as UtilsJS
 
 MouseArea {
@@ -12,15 +11,15 @@ MouseArea {
     acceptedButtons: Qt.RightButton
     onReleased: contextMenu.popup()
 
-    Compat.Menu {
+    Menu {
         id: contextMenu
-        Compat.MenuItem {
+        MenuItem {
             text: 'Print'
             onTriggered: {
                 WindowManager.printWindow(Utils.parentWindow(parent))
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Reload'
             onTriggered: {
                 // get current window file path and macro
@@ -44,13 +43,13 @@ MouseArea {
                 console.info('Reload ', filePath, macro)
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Close'
             onTriggered: {
                 WindowManager.closeWindow(Utils.parentWindow(parent))
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'MainWindow'
             onTriggered: {
                 var mainWindow  = WindowManager.mainWindow
@@ -60,7 +59,7 @@ MouseArea {
                 }
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Display List'
             onTriggered: {
                 if (typeof DisplayListDialog.parent !== 'undefined') {
@@ -69,7 +68,7 @@ MouseArea {
                 DisplayListDialog.open()
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Data Engines'
             onTriggered: {
                 var win = Utils.createDisplayByComponent(root, null)
@@ -80,14 +79,14 @@ MouseArea {
                 DataTableDialog.open()
             }
         }
-        Compat.Menu {
+        Menu {
             id: executeMenu
             title: 'Execute'
 
             Instantiator {
                 id: executeMenuInst
                 model: 0
-                delegate: Compat.MenuItem {
+                delegate: MenuItem {
                     text: modelData.label || ''
                     onTriggered: runCommand(modelData.command)
                 }

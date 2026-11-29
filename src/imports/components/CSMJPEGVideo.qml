@@ -1,6 +1,6 @@
-import QtQuick 2.1
+import QtQuick
 
-import CSDataQuick.Components 1.0
+import CSDataQuick.Components
 
 /*!
     \qmltype CSMJPEGVideo

@@ -1,9 +1,9 @@
-import QtQuick 2.1
-import QtQuick.Layouts 1.0
-
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQuick
+import QtQuick.Layouts
+import CSDataQuick.Data
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 import "utils.js" as UtilsJS
 
 
@@ -57,7 +57,7 @@ CSControl {
     implicitWidth: loader.implicitWidth 
     implicitHeight: loader.implicitHeight
 
-    Compat.ExclusiveButtonGroup { id: radioInputGroup }
+    ButtonGroup { id: radioInputGroup }
 
     Loader {
         id: loader
@@ -72,7 +72,7 @@ CSControl {
 
     Component {
         id: button
-        Compat.StyledButton {
+        Private.StyledButton {
             text: csdata.stateStrings[index]
             foregroundColor: (colorMode == ColorMode.Alarm && !Utils.inPuppet) ? root.alarmColor : root.foreground
             backgroundColor: root.background

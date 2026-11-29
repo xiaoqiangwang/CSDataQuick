@@ -1,15 +1,19 @@
 pragma Singleton
-import QtQuick 2.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQuick
+import QtQuick.Controls
 
-Compat.Dialog {
+Dialog {
     id: root
 
     property string info
 
     title: 'Data Info'
 
-    Compat.Label {
+    // explicit implicitWidth so the dialog does not collapse to its title bar
+    implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+    standardButtons: Dialog.Ok
+
+    Label {
         anchors.fill: parent
         text: root.info
     }

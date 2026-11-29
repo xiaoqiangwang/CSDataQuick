@@ -1,8 +1,8 @@
-import QtQuick 2.0
-import QtQml 2.1
-
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQuick
+import QtQml
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 import "utils.js" as UtilsJS
 
 /*!
@@ -112,7 +112,7 @@ BaseItem {
             console.error('Error happend when run command: `%1`'.arg(command))
     }
 
-    Compat.StyledButton {
+    Private.StyledButton {
         id: btn
         anchors.fill: parent
         text: root.label[0] === '-' ? root.label.substring(1) : ('! ' + root.label)
@@ -129,11 +129,11 @@ BaseItem {
         }
     }
 
-    Compat.Menu {
+    Menu {
         id: popupMenu
         Instantiator {
             model: commandModel
-            delegate: Compat.MenuItem {
+            delegate: MenuItem {
                 text: model.label
                 onTriggered: parseCommand(model.command)
             }

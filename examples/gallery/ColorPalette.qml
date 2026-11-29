@@ -1,9 +1,9 @@
-import QtQuick 2.0
-import QtQuick.Controls 1.0
-import QtQuick.Controls.Styles 1.0
-import QtQuick.Dialogs 1.2
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Styles
+import QtQuick.Dialogs
 
-import CSDataQuick.Components 1.0
+import CSDataQuick.Components
 
 Rectangle {
     id: colorPalette

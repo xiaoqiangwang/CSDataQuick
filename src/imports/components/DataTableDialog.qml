@@ -1,16 +1,18 @@
 pragma Singleton
 
-import QtQuick 2.0
-import QtQuick.Layouts 1.0
+import QtQuick
+import QtQuick.Layouts
+import CSDataQuick.Data
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
-
-Compat.Dialog {
+Dialog {
     id: root
     modal: false
 
     height: 230
+    implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+    standardButtons: Dialog.Ok | Dialog.Cancel
 
     ColumnLayout {
         anchors.fill: parent
@@ -18,10 +20,10 @@ Compat.Dialog {
         Row {
             spacing: 5
             Layout.fillWidth: true
-            Compat.Label {
+            Label {
                 text: 'Select Engine'
             }
-            Compat.ComboBox {
+            ComboBox {
                 id: engineCombo
                 implicitWidth: 200
                 model: DataEngineManager.engines
@@ -29,17 +31,17 @@ Compat.Dialog {
                 property var engine:  DataEngineManager.engines[currentIndex]
             }
         }
-        Compat.DataTable {
+        Private.DataTable {
             id: pvTable
             Layout.fillWidth: true
             Layout.fillHeight: true
 
             model: proxyModel
         }
-        Compat.TextField {
+        TextField {
             id: searchBox
             Layout.fillWidth: true
-            Compat.Label {
+            Label {
                 x: searchBox.focus ? 20 : (parent.width - implicitWidth) / 2
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Look for a data source?"
@@ -54,10 +56,7 @@ Compat.Dialog {
             id: proxyModel
             source: (root.visible && engineCombo.engine)? engineCombo.engine.allData : null
 
-            //sortOrder: pvTable.sortIndicatorOrder
             sortCaseSensitivity: Qt.CaseInsensitive
-            //sortRole: pvTable.getColumn(pvTable.sortIndicatorColumn).role
-
             filterString: searchBox.text
             filterRole: 'source'
             filterSyntax: SortFilterProxyModel.RegExp

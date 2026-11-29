@@ -1,8 +1,8 @@
-import QtQuick 2.6
-import QtQuick.Layouts 1.0
+import QtQuick
+import QtQuick.Layouts
 
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
+import CSDataQuick.Data
+import CSDataQuick.Components
 import "utils.js" as UtilsJS
 
 /*!

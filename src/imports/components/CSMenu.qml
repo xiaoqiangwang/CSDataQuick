@@ -1,9 +1,9 @@
-import QtQml 2.0
-import QtQuick 2.0
-
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import CSDataQuick.Data
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 import "utils.js" as UtilsJS
 
 /*!
@@ -34,7 +34,7 @@ CSControl {
     implicitWidth: combo_control.implicitWidth
     implicitHeight: combo_control.implicitHeight
 
-    Compat.StyledComboBox {
+    Private.StyledComboBox {
         id: combo_control
         anchors.fill: parent
         backgroundColor: (colorMode == ColorMode.Alarm && alarmMode == AlarmMode.Background && !Utils.inPuppet) ? root.alarmColor : root.background

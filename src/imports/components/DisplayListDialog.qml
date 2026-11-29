@@ -1,22 +1,24 @@
 pragma Singleton
 
-import QtQml 2.0
-import QtQuick 2.0
+import QtQml
+import QtQuick
+import CSDataQuick.Components
+import QtQuick.Controls
 
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
-
-Compat.Dialog {
+Dialog {
     id: displayDialog
 
-    Compat.ScrollView {
+    implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+    standardButtons: Dialog.Ok
+
+    ScrollView {
         anchors.fill: parent
         ListView {
             id: listView
             contentWidth: contentItem.childrenRect.width
             flickableDirection: Flickable.AutoFlickDirection
             model: WindowManager.entries
-            delegate: Compat.Label {
+            delegate: Label {
                 text: macro ? macro : '<<No Macro Substitute>>'
                 MouseArea {
                     anchors.fill: parent
@@ -28,7 +30,7 @@ Compat.Dialog {
             }
             section.property: "filePath"
             section.criteria: ViewSection.FullString
-            section.delegate: Compat.Label {
+            section.delegate: Label {
                 text: section
                 font.bold: true
             }

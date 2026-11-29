@@ -1,5 +1,5 @@
-import QtQuick 2.5
-import CSDataQuick.Components 1.0
+import QtQuick
+import CSDataQuick.Components
 
 BaseWindow {
     width: 800

@@ -1,21 +1,21 @@
-import QtQuick 2.0
+import QtQuick
+import QtQuick.Controls
 
-import CSDataQuick.Components.Compat 1.0 as Compat
-
-Compat.Dialog {
+Dialog {
     id: root
     title: 'Input Dialog'
 
     property string hint
     property string input
 
-    withCancel: true
+    implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+    standardButtons: Dialog.Ok | Dialog.Cancel
 
     Column {
-        Compat.Label {
+        Label {
             text: root.hint
         }
-        Compat.TextField {
+        TextField {
             id: textField
             text: root.input
         }

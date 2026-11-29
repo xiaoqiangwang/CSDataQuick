@@ -1,10 +1,10 @@
-import QtQuick 2.0
-import QtQuick.Window 2.0
-import QtQuick.Layouts 1.0
-import QtQuick.Controls 1.0
-import Qt.labs.folderlistmodel 2.0
+import QtQuick
+import QtQuick.Window
+import QtQuick.Layouts
+import QtQuick.Controls
+import Qt.labs.folderlistmodel
 
-import CSDataQuick.Components 1.0
+import CSDataQuick.Components
 
 Rectangle {
     id: root

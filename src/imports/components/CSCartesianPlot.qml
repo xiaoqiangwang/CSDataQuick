@@ -1,9 +1,8 @@
-import QtQml 2.0
-import QtQuick 2.0
-import QtQuick.Layouts 1.0
-
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import QtQuick.Layouts
+import CSDataQuick.Components
+import QtQuick.Controls
 
 /*!
     \qmltype CSCartesianPlot
@@ -280,13 +279,13 @@ BaseItem {
         onContextMenuRequested: contextMenu.popup()
     }
 
-    Compat.Menu {
+    Menu {
         id: contextMenu
-        Compat.MenuItem {
+        MenuItem {
             text: 'Axes Range'
             onTriggered: dialog.open()
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Legend'
             checkable: true
             checked: plot.legendVisible
@@ -310,9 +309,12 @@ BaseItem {
         }
     }
 
-    Compat.Dialog {
+    Dialog {
         id: dialog
         title: 'Define Axis Range'
+
+        implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+        standardButtons: Dialog.Ok | Dialog.Cancel
 
         GridLayout {
             anchors.fill: parent
@@ -320,11 +322,11 @@ BaseItem {
             rowSpacing: 2
             anchors.margins: 5
 
-            Compat.Label {
+            Label {
                 text: 'X'
                 horizontalAlignment: Text.AlignRight
             }
-            Compat.ComboBox {
+            ComboBox {
                 model: sourceModel
                 textRole: "text"
                 currentIndex: root.xRangeStyle
@@ -332,14 +334,14 @@ BaseItem {
                     root.xRangeStyle = sourceModel.get(currentIndex).value
                 }
             }
-            Compat.TextField {
+            TextField {
                 implicitWidth: 80
                 text: root.xRangeLower
                 validator: DoubleValidator {}
                 enabled: root.xRangeStyle == CartesianPlotRangeStyle.User
                 onAccepted: root.xRangeLower = parseFloat(text)
             }
-            Compat.TextField {
+            TextField {
                 implicitWidth: 80
                 text: root.xRangeUpper
                 validator: DoubleValidator {}
@@ -347,11 +349,11 @@ BaseItem {
                 onAccepted: root.xRangeUpper = parseFloat(text)
             }
 
-            Compat.Label {
+            Label {
                 text: 'Y'
                 horizontalAlignment: Text.AlignRight
             }
-            Compat.ComboBox {
+            ComboBox {
                 model: sourceModel
                 textRole: "text"
                 currentIndex: root.yRangeStyle
@@ -359,25 +361,25 @@ BaseItem {
                     root.yRangeStyle = sourceModel.get(currentIndex).value
                 }
             }
-            Compat.TextField {
+            TextField {
                 implicitWidth: 80
                 text: root.yRangeLower
                 validator: DoubleValidator {}
                 enabled: root.yRangeStyle == CartesianPlotRangeStyle.User
                 onAccepted: root.yRangeLower = parseFloat(text)
             }
-            Compat.TextField {
+            TextField {
                 implicitWidth: 80
                 text: root.yRangeUpper
                 validator: DoubleValidator {}
                 enabled: root.yRangeStyle == CartesianPlotRangeStyle.User
                 onAccepted: root.yRangeUpper = parseFloat(text)
             }
-            Compat.Label {
+            Label {
                 text: 'Y2'
                 horizontalAlignment: Text.AlignRight
             }
-            Compat.ComboBox {
+            ComboBox {
                 model: sourceModel
                 textRole: "text"
                 currentIndex: root.y2RangeStyle
@@ -385,14 +387,14 @@ BaseItem {
                     root.y2RangeStyle = sourceModel.get(currentIndex).value
                 }
             }
-            Compat.TextField {
+            TextField {
                 implicitWidth: 80
                 text: root.y2RangeLower
                 validator: DoubleValidator {}
                 enabled: root.y2RangeStyle == CartesianPlotRangeStyle.User
                 onAccepted: root.y2RangeLower = parseFloat(text)
             }
-            Compat.TextField {
+            TextField {
                 implicitWidth: 80
                 text: root.y2RangeUpper
                 validator: DoubleValidator {}

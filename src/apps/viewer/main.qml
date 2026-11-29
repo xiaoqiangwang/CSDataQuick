@@ -1,13 +1,12 @@
-import QtQml 2.1
-import QtQuick 2.0
-import QtQuick.Layouts 1.2
-import Qt.labs.settings 1.0
-import Qt.labs.platform 1.0 as Platform
+import QtQml
+import QtQuick
+import QtQuick.Layouts
+import Qt.labs.settings
+import Qt.labs.platform as Platform
+import CSDataQuick.Components
+import QtQuick.Controls
 
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
-
-Compat.ApplicationWindow
+ApplicationWindow
 {
     id: root
     property ListModel logModel: ListModel {}
@@ -18,21 +17,21 @@ Compat.ApplicationWindow
     visible: true
     color: ColorMap.color6
 
-    menuBar: Compat.MenuBar {
-       Compat.Menu {
+    menuBar: MenuBar {
+       Menu {
             title: 'File'
-            Compat.MenuItem {
+            MenuItem {
                 text: 'Open'
                 onTriggered: fileDialog.open()
             }
-            Compat.MenuItem {
+            MenuItem {
                 text: 'Quit'
                 onTriggered: close()
             }
         }
-        Compat.Menu {
+        Menu {
             title: 'View'
-            Compat.MenuItem {
+            MenuItem {
                 text: 'Display List'
                 onTriggered: {
                     if (typeof DisplayListDialog.parent !== 'undefined') {
@@ -41,7 +40,7 @@ Compat.ApplicationWindow
                     DisplayListDialog.open()
                 }
             }
-            Compat.MenuItem {
+            MenuItem {
                 text: 'Data Engine'
                 onTriggered: {
                     var win = Utils.createDisplayByComponent(root, null)
@@ -54,9 +53,9 @@ Compat.ApplicationWindow
             }
         }
 
-        Compat.Menu {
+        Menu {
             title: 'Help'
-            Compat.MenuItem {
+            MenuItem {
                 text: 'About'
                 onTriggered: aboutDialog.open()
             }
@@ -73,11 +72,13 @@ Compat.ApplicationWindow
         property alias lastFilePath: fileDialog.folder
     }
 
-    Compat.Dialog {
+    Dialog {
         id: aboutDialog
         title: "About " + app.applicationName
         modal: true
-        Compat.Label {
+        implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+        standardButtons: Dialog.Ok
+        Label {
             text: '<h3>%1 %2</h3>A display file viewer based on QtQuick'.arg(app.applicationName).arg(app.applicationVersion)
         }
     }
@@ -116,13 +117,14 @@ Compat.ApplicationWindow
         }
     }
 
-    Compat.Dialog {
+    Dialog {
         id: macroDialog
         property string fileUrl
         property var macros: []
 
         title: "Specify macros"
-        withCancel: true
+        implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+        standardButtons: Dialog.Ok | Dialog.Cancel
 
         onAccepted: {
             var macroString = ''
@@ -141,7 +143,7 @@ Compat.ApplicationWindow
             Repeater {
                 id: macroLabels
                 model: macroDialog.macros
-                Compat.Label {
+                Label {
                     text: modelData.slice(2, -1)
                     Layout.column: 0
                     Layout.row: index
@@ -151,7 +153,7 @@ Compat.ApplicationWindow
             Repeater {
                 id: macroInputs
                 model: macroDialog.macros.length
-                Compat.TextField {
+                TextField {
                     Layout.column: 1
                     Layout.row: index
                     Layout.fillWidth: true
@@ -191,7 +193,7 @@ Compat.ApplicationWindow
         }
     }
 
-    Compat.ScrollView {
+    ScrollView {
         anchors.fill: parent
 
         ListView {

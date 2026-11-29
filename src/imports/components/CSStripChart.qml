@@ -1,10 +1,9 @@
-import QtQml 2.0
-import QtQuick 2.0
-import QtQuick.Layouts 1.0
-
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import QtQuick.Layouts
+import CSDataQuick.Data
+import CSDataQuick.Components
+import QtQuick.Controls
 
 /*!
     \qmltype CSStripChart
@@ -139,16 +138,16 @@ BaseItem {
         onContextMenuRequested: contextMenu.popup()
     }
 
-    Compat.Menu {
+    Menu {
         id: contextMenu
-        Compat.MenuItem {
+        MenuItem {
             text: 'Axes Range'
             onTriggered: {
                 dialog.pvs = d.pvs
                 dialog.open()
             }
         }
-        Compat.MenuItem {
+        MenuItem {
             text: 'Legend'
             checkable: true
             checked: plot.legendVisible
@@ -172,9 +171,12 @@ BaseItem {
         }
     }
 
-    Compat.Dialog {
+    Dialog {
         id: dialog
         title: 'Define Axis Range'
+
+        implicitWidth: implicitContentWidth + padding * 2 + margins * 2
+        standardButtons: Dialog.Ok | Dialog.Cancel
 
         property var pvs
 
@@ -186,7 +188,7 @@ BaseItem {
 
             Repeater {
                 model: dialog.pvs
-                Compat.Label {
+                Label {
                     text: modelData.source
                     horizontalAlignment: Text.AlignRight
                     Layout.row: index
@@ -195,7 +197,7 @@ BaseItem {
             }
             Repeater {
                 model: dialog.pvs
-                Compat.ComboBox {
+                ComboBox {
                     model: sourceModel
                     textRole: "text"
                     currentIndex: modelData.limits.loprSrc
@@ -208,7 +210,7 @@ BaseItem {
             }
             Repeater {
                 model: dialog.pvs
-                Compat.TextField {
+                TextField {
                     implicitWidth: 80
                     text: modelData.limits.lopr
                     validator: DoubleValidator {}
@@ -220,7 +222,7 @@ BaseItem {
             }
             Repeater {
                 model: dialog.pvs
-                Compat.ComboBox {
+                ComboBox {
                     model: sourceModel
                     textRole: "text"
                     currentIndex: modelData.limits.hoprSrc
@@ -233,7 +235,7 @@ BaseItem {
             }
             Repeater {
                 model: dialog.pvs
-                Compat.TextField {
+                TextField {
                     implicitWidth: 80
                     text: modelData.limits.hopr
                     validator: DoubleValidator {}

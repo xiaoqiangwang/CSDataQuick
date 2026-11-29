@@ -1,8 +1,8 @@
-import QtQuick 2.1
-import QtQuick.Window 2.0
+import QtQuick
+import QtQuick.Window
 
-import CSDataQuick.Data 1.0
-import CSDataQuick.Components 1.0
+import CSDataQuick.Data
+import CSDataQuick.Components
 
 Window {
     id: app

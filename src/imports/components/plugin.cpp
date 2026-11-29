@@ -19,7 +19,6 @@
 #include "parsermanager.h"
 #include "imageprovider.h"
 
-#include <QQmlFileSelector>
 #include <QLoggingCategory>
 #include <qqml.h>
 
@@ -101,8 +100,5 @@ void CSDataComponentsPlugin::initializeEngine(QQmlEngine *engine, const char *ur
 {
     Q_UNUSED(uri);
     engine->addImageProvider("doublerect", new DoubleRectProvider());
-    QQmlFileSelector* selector = new QQmlFileSelector(engine, engine);
-    QStringList customSelectors("controls2");
-    selector->setExtraSelectors(customSelectors);
 }
 

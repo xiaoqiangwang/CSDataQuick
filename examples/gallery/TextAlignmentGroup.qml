@@ -1,7 +1,7 @@
-import QtQuick 2.0
-import QtQuick.Controls 1.0
+import QtQuick
+import QtQuick.Controls
 
-import CSDataQuick.Components 1.0
+import CSDataQuick.Components
 
 GroupBox {
     property int textAlignment: textAlignmentGroup.current.textAlignmentOption

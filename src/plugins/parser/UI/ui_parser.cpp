@@ -2398,11 +2398,11 @@ void UI::toQML(QTextStream& ostream)
     if (!mainWidget)
         return;
 
-    ostream << "import QtQuick 2.0\n";
-    ostream << "import QtQuick.Layouts 1.0\n";
-    ostream << "import QtQuick.Controls 1.0\n";
-    ostream << "import CSDataQuick.Components 1.0\n";
-    ostream << "import CSDataQuick.Components.Private 1.0\n";
+    ostream << "import QtQuick\n";
+    ostream << "import QtQuick.Layouts\n";
+    ostream << "import QtQuick.Controls\n";
+    ostream << "import CSDataQuick.Components\n";
+    ostream << "import CSDataQuick.Components.Private\n";
     ostream << "BaseWindow {\n";
 
     QString background = "#e0dfde"; // Qt window default background
@@ -2457,11 +2457,11 @@ void UI::toPartialQML(QTextStream& ostream)
     if (!mainWidget)
         return;
 
-    ostream << "import QtQuick 2.0\n";
-    ostream << "import QtQuick.Layouts 1.0\n";
-    ostream << "import QtQuick.Controls 1.0\n";
-    ostream << "import CSDataQuick.Components 1.0\n";
-    ostream << "import CSDataQuick.Components.Private 1.0\n";
+    ostream << "import QtQuick\n";
+    ostream << "import QtQuick.Layouts\n";
+    ostream << "import QtQuick.Controls\n";
+    ostream << "import CSDataQuick.Components\n";
+    ostream << "import CSDataQuick.Components.Private\n";
     ostream << "Item {\n";
     ostream << "    clip: true\n";
     foreach (DomProperty *v , uniqueProperties(mainWidget->elementProperty())) {

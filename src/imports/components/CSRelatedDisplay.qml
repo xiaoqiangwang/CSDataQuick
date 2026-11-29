@@ -1,9 +1,9 @@
-import QtQml 2.2
-import QtQuick 2.1
-import QtQuick.Layouts 1.0
-
-import CSDataQuick.Components 1.0
-import CSDataQuick.Components.Compat 1.0 as Compat
+import QtQml
+import QtQuick
+import QtQuick.Layouts
+import CSDataQuick.Components
+import CSDataQuick.Components.Private as Private
+import QtQuick.Controls
 import "utils.js" as UtilsJS
 
 /*!
@@ -130,7 +130,7 @@ BaseItem {
             columns: visual == RelatedDisplayVisual.Row ? displayModel.count : 1
             Repeater {
                 model: displayModel.count
-                Compat.StyledButton {
+                Private.StyledButton {
                     text: displayModel.get(index).label
                     font: root.font
                     fontSizeMode: root.fontSizeMode
@@ -158,7 +158,7 @@ BaseItem {
 
     Component {
         id: menuStyle
-        Compat.StyledButton {
+        Private.StyledButton {
             text: root.label.replace(/^-/, '')
             font: root.font
             fontSizeMode: root.fontSizeMode
@@ -166,11 +166,11 @@ BaseItem {
             foregroundColor: root.foreground
             iconItem: root.label.charAt(0) != '-' ? doubleRect : null
             align: displayModel.count <= 1 ? Text.AlignHCenter : Text.AlignLeft
-            Compat.Menu {
+            Menu {
                 id: popupMenu
                 Instantiator {
                     model: displayModel
-                    delegate: Compat.MenuItem {
+                    delegate: MenuItem {
                         text: model.label
                         onTriggered: load(model.file, model.macro, model.replace)
                     }
