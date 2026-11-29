@@ -13,7 +13,11 @@
 
 #include <QStringDecoder>
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+#include <QMetaSequence>
+#else
 #include <QSequentialIterable>
+#endif
 #include <QTimer>
 #include <QtDebug>
 
@@ -442,7 +446,11 @@ QVector<T> setup_put(QVariant value)
 {
     QVector<T> val;
     if (value.canConvert<QVariantList>()) {
+        #if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+        for(const auto &v : value.value<QMetaSequence::Iterable>()) {
+        #else
         for(const auto &v : value.value<QSequentialIterable>()) {
+        #endif
             if (v.isValid())
                 val.append(v.value<T>());
             else

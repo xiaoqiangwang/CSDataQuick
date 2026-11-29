@@ -11,7 +11,11 @@
 #include "postfix.h"
 #include "cvtFast.h"
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+#include <QMetaSequence>
+#else
 #include <QSequentialIterable>
+#endif
 #include <QVector>
 #include <QVariant>
 #include <QProcess>
@@ -776,7 +780,11 @@ QString QCSUtils::formatString(QCSData* data, int format, unsigned short precisi
         if (format == TextFormat::String) {
             if (value.canConvert<QVariantList>()) {
                 QString res;
+                #if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+                for(const auto &v : value.value<QMetaSequence::Iterable>()) {
+                #else
                 for(const auto &v : value.value<QSequentialIterable>()) {
+                #endif
                     QChar c = v.toChar();
                     if (c.isNull())
                         break;
@@ -794,7 +802,11 @@ QString QCSUtils::formatString(QCSData* data, int format, unsigned short precisi
         /* fall through if format is other than string*/
     default:
         if (value.canConvert<QVariantList>())
+            #if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+            value = value.value<QMetaSequence::Iterable>().at(0);
+            #else
             value = value.value<QSequentialIterable>().at(0);
+            #endif
         return convert(format, value, precision);
     }
 }

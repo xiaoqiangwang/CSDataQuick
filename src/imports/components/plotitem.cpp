@@ -7,6 +7,12 @@
 
 #include <QtGlobal>
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+#include <QMetaSequence>
+#else
+#include <QSequentialIterable>
+#endif
+
 static int calcLabelFontSize(QRect size)
 {
     int fontHeight;
@@ -388,13 +394,21 @@ void GraphItem::setData(QVariant x, QVariant y)
     // x and y can be either scalar or vector or empty
     mX.clear(); mY.clear();
     if (x.canConvert<QVariantList>())  {
+        #if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+        for(const auto &v : x.value<QMetaSequence::Iterable>()) {
+        #else
         for(const auto &v : x.value<QSequentialIterable>()) {
+        #endif
             mX.append(v.toDouble());
         }
     }
 
     if (y.canConvert<QVariantList>())  {
+        #if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+        for(const auto &v : y.value<QMetaSequence::Iterable>()) {
+        #else
         for(const auto &v : y.value<QSequentialIterable>()) {
+        #endif
             mY.append(v.toDouble());
         }
     }
@@ -431,7 +445,11 @@ void GraphItem::setData(QVariantList x, QVariant y)
     }
     mY.clear();
     if (y.canConvert<QVariantList>())  {
+        #if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+        for(const auto &v : y.value<QMetaSequence::Iterable>()) {
+        #else
         for(const auto &v: y.value<QSequentialIterable>()) {
+        #endif
             mY.append(v.toDouble());
         }
     }

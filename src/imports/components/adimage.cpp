@@ -9,7 +9,11 @@
 #include <QtConcurrent>
 #endif
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+#include <QMetaSequence>
+#else
 #include <QSequentialIterable>
+#endif
 #include <QtDebug>
 
 void imageCleanupHandler(void *data)
@@ -68,7 +72,11 @@ void ADImage::updateData()
     }
 
     QVector<int> dims;
+    #if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
+    for(const auto &v : _dims.value().value<QMetaSequence::Iterable>()) {
+    #else
     for(const auto &v : _dims.value().value<QSequentialIterable>()) {
+    #endif
         int num = v.toInt();
         if (num == 0)
             break;
