@@ -53,7 +53,7 @@ public:
     QAbstractListModel *entries();
 
 public slots:
-    void windowDestroyed();
+    void windowDestroyed(QObject *object);
     void onClosingWindow(QQuickCloseEvent *event);
 
 protected:

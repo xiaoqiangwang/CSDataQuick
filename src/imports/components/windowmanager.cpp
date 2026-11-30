@@ -79,6 +79,8 @@ void WindowListModel::add(QWindow *window)
 void WindowListModel::remove(QWindow *window)
 {
     int i = windows.indexOf(window);
+    if (i < 0)
+        return;
     beginRemoveRows(QModelIndex(), i, i);
     windows.removeAt(i);
     endRemoveRows();
@@ -133,7 +135,7 @@ void WindowManager::appendWindow(QWindow *window)
         return;
 
     model->add(window);
-    connect(window, SIGNAL(destroyed()), this, SLOT(windowDestroyed()));
+    connect(window, SIGNAL(destroyed(QObject*)), this, SLOT(windowDestroyed(QObject*)));
 
     QQuickWindow * qwindow = qobject_cast<QQuickWindow*>(window);
     if (qwindow)
@@ -155,9 +157,11 @@ void WindowManager::closeWindow(QWindow *window)
     window->deleteLater();
 }
 
-void WindowManager::windowDestroyed()
+void WindowManager::windowDestroyed(QObject* object)
 {
-    QWindow * window = qobject_cast<QWindow*>(sender());
+    // qobject_cast would return null because the QWindow part is already destructed by now.
+    QWindow *window = static_cast<QWindow*>(object);
+
     if (window)
         removeWindow(window);
 }
