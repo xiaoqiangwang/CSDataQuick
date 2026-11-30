@@ -85,7 +85,7 @@ BaseItem {
     Connections {
         target: csdata
 
-        onAlarmChanged: {
+        function onAlarmChanged() {
             switch (csdata.alarm.severity) {
                 case CSDataAlarm.NoAlarm: // NO_ALARM
                 alarmColor = ColorMap.no_alarm

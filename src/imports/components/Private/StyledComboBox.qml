@@ -59,8 +59,8 @@ T.ComboBox {
                 text: modelData
                 onTriggered: root.activated(index)
             }
-            onObjectAdded: popupMenu.insertItem(index, object)
-            onObjectRemoved: popupMenu.removeItem(object)
+            onObjectAdded: (index, object) => { popupMenu.insertItem(index, object) }
+            onObjectRemoved: (index, object) => { popupMenu.removeItem(object) }
         }
     }
 }

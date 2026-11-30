@@ -59,7 +59,7 @@ CSControl {
 
     Connections {
         target: csdata
-        onValueChanged: {
+        function onValueChanged() {
             btn.checked = csdata.value
         }
     }

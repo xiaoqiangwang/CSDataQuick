@@ -174,8 +174,8 @@ BaseItem {
                         text: model.label
                         onTriggered: load(model.file, model.macro, model.replace)
                     }
-                    onObjectAdded: popupMenu.insertItem(index, object)
-                    onObjectRemoved: popupMenu.removeItem(object)
+                    onObjectAdded: (index, object) => { popupMenu.insertItem(index, object) }
+                    onObjectRemoved: (index, object) => { popupMenu.removeItem(object) }
                 }
             }
             onClicked: {

@@ -1,7 +1,7 @@
 import QtQml
+import QtCore
 import QtQuick
 import QtQuick.Layouts
-import Qt.labs.settings
 import Qt.labs.platform as Platform
 import CSDataQuick.Components
 import QtQuick.Controls
@@ -209,7 +209,7 @@ ApplicationWindow
     // close when the last window is closed if not in server mode
     Connections {
         target: WindowManager.entries
-        onRowsRemoved: {
+        function onRowsRemoved() {
             if (WindowManager.entries.rowCount() === 0 && !serverMode)
                 close()
         }

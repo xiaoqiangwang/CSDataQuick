@@ -133,13 +133,13 @@ CSMonitor {
 
     Connections {
         target: csdata
-        onRangeChanged: {
+        function onRangeChanged() {
             if (csdata.range.isValid()) {
                 limits.loprChannel = csdata.range.lower
                 limits.hoprChannel = csdata.range.upper
             }
         }
-        onValueChanged: {
+        function onValueChanged() {
             indicator.value = csdata.value
         }
     }

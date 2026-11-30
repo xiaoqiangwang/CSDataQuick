@@ -154,13 +154,13 @@ CSControl {
 
    Connections {
         target: csdata
-        onPrecisionChanged: formatString()
-        onValueChanged: formatString()
+        function onPrecisionChanged() { formatString() }
+        function onValueChanged() { formatString()}
    }
 
    Connections {
        target: limits
-       onPrecChanged: formatString()
+       function onPrecChanged() { formatString() }
    }
 
    onFormatChanged: formatString()

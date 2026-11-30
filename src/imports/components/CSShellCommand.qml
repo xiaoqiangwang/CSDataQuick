@@ -137,8 +137,8 @@ BaseItem {
                 text: model.label
                 onTriggered: parseCommand(model.command)
             }
-            onObjectAdded: popupMenu.insertItem(index, object)
-            onObjectRemoved: popupMenu.removeItem(object)
+            onObjectAdded: (index, object) => { popupMenu.insertItem(index, object) }
+            onObjectRemoved: (index, object) => { popupMenu.removeItem(object) }
         }
     }
     

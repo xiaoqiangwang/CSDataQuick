@@ -88,7 +88,7 @@ CSMonitor {
 
     Connections {
         target: csdata
-        onValueChanged: {
+        function onValueChanged() {
             // qml isn't notified when an array changes element
             // so the workaround is to re assign the whole array
             var tmp = digits

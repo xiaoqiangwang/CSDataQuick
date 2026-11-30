@@ -208,12 +208,12 @@ Item {
             }
         }
 
-        onPositionChanged: {
+        onPositionChanged: (mouse) => {
             if (pressed)
                 updateHandlePosition(mouse, false)
         }
 
-        onPressed: {
+        onPressed: (mouse) => {
             groove.forceActiveFocus();
             // Item::contains incorrectly convert QPointF
             // See https://bugreports.qt.io/browse/QTBUG-41452

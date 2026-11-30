@@ -36,8 +36,8 @@ BaseItem {
 
     Connections {
         target: dynamicAttribute
-        onStatusChanged: updateAlarmColor()
-        onConnectedChanged: updateAlarmColor()
+        function onStatusChanged() { updateAlarmColor() }
+        function onConnectedChanged() { updateAlarmColor() }
     }
 
     /*! \internal */

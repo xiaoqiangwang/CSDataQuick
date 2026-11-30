@@ -46,7 +46,7 @@ CSControl {
 
     Connections {
         target: csdata
-        onValueChanged: {
+        function onValueChanged() {
            textArea.text = formatString()
         }
     }
@@ -67,7 +67,7 @@ CSControl {
     }
     Connections {
         target: contextMenu
-        onAboutToShow: {
+        function onAboutToShow() {
             d.text = textArea.text
         }
     }

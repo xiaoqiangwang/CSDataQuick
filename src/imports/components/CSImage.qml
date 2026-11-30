@@ -65,7 +65,7 @@ CSGraphics {
 
     Connections {
         target: dynamicAttribute
-        onAltCalcResultChanged: {
+        function onAltCalcResultChanged() {
             if (imageCalc !== '') {
                 var frame = dynamicAttribute.altCalcResult;
                 animation.visible = !isNaN(frame)

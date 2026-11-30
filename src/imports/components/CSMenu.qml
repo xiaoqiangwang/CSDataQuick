@@ -47,14 +47,14 @@ CSControl {
             if (csdata.value !== undefined)
                 currentIndex = csdata.value
         }
-        onActivated: {
+        onActivated: (index) => {
             csdata.setValue(index)
         }
     }
 
     Connections {
         target: csdata
-        onValueChanged: {
+        function onValueChanged() {
             combo_control.currentIndex = csdata.value
         }
     }
