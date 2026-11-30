@@ -127,6 +127,7 @@ public:
     //methods
     Q_INVOKABLE void setData(QVariantList x, QVariantList y);
     Q_INVOKABLE void setData(QVariantList x, QVariant y);
+    Q_INVOKABLE void setData(QVariant x, QVariantList y);
     Q_INVOKABLE void setData(QVariant x, QVariant y);
     Q_INVOKABLE void clearData();
 

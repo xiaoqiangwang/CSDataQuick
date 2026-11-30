@@ -437,6 +437,23 @@ void GraphItem::setData(QVariant x, QVariant y)
 
     emit dataChanged();
 }
+
+void GraphItem::setData(QVariant x, QVariantList y)
+{
+    mY.clear();
+    for (int i=0; i<y.length(); i++) {
+        mY.append(y[i].toDouble());
+    }
+
+    mX.fill(x.toDouble(), mY.size());
+
+    if (mGraph) {
+        mGraph->setData(mX, mY);
+    }
+
+    emit dataChanged();
+}
+
 void GraphItem::setData(QVariantList x, QVariant y)
 {
     mX.clear();
